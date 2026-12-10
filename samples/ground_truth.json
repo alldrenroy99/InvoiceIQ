@@ -1,0 +1,476 @@
+{
+  "invoice_01_scan.jpg": {
+    "vendor_name": "Dhaka Tech Solutions Ltd",
+    "invoice_number": "INV-2026-0001",
+    "invoice_date": "2026-03-19",
+    "due_date": "2026-04-03",
+    "currency": "BDT",
+    "bill_to": "Pioneer Builders",
+    "line_items": [
+      {
+        "description": "Annual software license",
+        "quantity": 5,
+        "unit_price": 899.0,
+        "amount": 4495.0
+      },
+      {
+        "description": "Printer paper A4 box",
+        "quantity": 1,
+        "unit_price": 18.5,
+        "amount": 18.5
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 3,
+        "unit_price": 24.99,
+        "amount": 74.97
+      },
+      {
+        "description": "SEO audit report",
+        "quantity": 1,
+        "unit_price": 600.0,
+        "amount": 600.0
+      },
+      {
+        "description": "Ink cartridge black",
+        "quantity": 1,
+        "unit_price": 32.4,
+        "amount": 32.4
+      }
+    ],
+    "subtotal": 5220.87,
+    "tax": 261.04,
+    "shipping": null,
+    "discount": null,
+    "total": 5481.91,
+    "_has_vendor_error": false
+  },
+  "invoice_02_digital.pdf": {
+    "vendor_name": "Summit Cloud Services",
+    "invoice_number": "INV-2026-0002",
+    "invoice_date": "2026-10-26",
+    "due_date": "2026-11-10",
+    "currency": "EUR",
+    "bill_to": "Pioneer Builders",
+    "line_items": [
+      {
+        "description": "USB-C docking station",
+        "quantity": 10,
+        "unit_price": 149.9,
+        "amount": 1499.0
+      },
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": 1,
+        "unit_price": 42.0,
+        "amount": 42.0
+      }
+    ],
+    "subtotal": 1541.0,
+    "tax": 231.15,
+    "shipping": null,
+    "discount": null,
+    "total": 1772.15,
+    "_has_vendor_error": false
+  },
+  "invoice_03.png": {
+    "vendor_name": "Atlas Logistics GmbH",
+    "invoice_number": "INV-2026-0003",
+    "invoice_date": "2026-03-02",
+    "due_date": "2026-04-01",
+    "currency": "BDT",
+    "bill_to": "Pioneer Builders",
+    "line_items": [
+      {
+        "description": "Cloud hosting monthly plan",
+        "quantity": 3,
+        "unit_price": 129.0,
+        "amount": 387.0
+      },
+      {
+        "description": "SEO audit report",
+        "quantity": 5,
+        "unit_price": 600.0,
+        "amount": 3000.0
+      },
+      {
+        "description": "Annual software license",
+        "quantity": 1,
+        "unit_price": 899.0,
+        "amount": 899.0
+      },
+      {
+        "description": "Website maintenance",
+        "quantity": 1,
+        "unit_price": 350.0,
+        "amount": 350.0
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 1,
+        "unit_price": 24.99,
+        "amount": 24.99
+      },
+      {
+        "description": "USB-C docking station",
+        "quantity": 3,
+        "unit_price": 149.9,
+        "amount": 449.7
+      }
+    ],
+    "subtotal": 5110.69,
+    "tax": 383.3,
+    "shipping": 25.0,
+    "discount": null,
+    "total": 5618.99,
+    "_has_vendor_error": true
+  },
+  "invoice_04_scan.jpg": {
+    "vendor_name": "Dhaka Tech Solutions Ltd",
+    "invoice_number": "INV-2026-0004",
+    "invoice_date": "2026-05-08",
+    "due_date": "2026-06-22",
+    "currency": "USD",
+    "bill_to": "Acme Corporation",
+    "line_items": [
+      {
+        "description": "Consulting hour",
+        "quantity": 1,
+        "unit_price": 85.0,
+        "amount": 85.0
+      },
+      {
+        "description": "Ink cartridge black",
+        "quantity": 4,
+        "unit_price": 32.4,
+        "amount": 129.6
+      },
+      {
+        "description": "Logo design package",
+        "quantity": 12,
+        "unit_price": 480.0,
+        "amount": 5760.0
+      }
+    ],
+    "subtotal": 5974.6,
+    "tax": 448.1,
+    "shipping": 25.0,
+    "discount": null,
+    "total": 6447.7,
+    "_has_vendor_error": false
+  },
+  "invoice_05_digital.pdf": {
+    "vendor_name": "Greenleaf Catering Co",
+    "invoice_number": "INV-2026-0005",
+    "invoice_date": "2026-08-04",
+    "due_date": "2026-09-03",
+    "currency": "USD",
+    "bill_to": "Acme Corporation",
+    "line_items": [
+      {
+        "description": "Annual software license",
+        "quantity": 5,
+        "unit_price": 899.0,
+        "amount": 4495.0
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 5,
+        "unit_price": 24.99,
+        "amount": 124.95
+      }
+    ],
+    "subtotal": 4619.95,
+    "tax": 692.99,
+    "shipping": 25.0,
+    "discount": null,
+    "total": 5337.94,
+    "_has_vendor_error": false
+  },
+  "invoice_06.png": {
+    "vendor_name": "Greenleaf Catering Co",
+    "invoice_number": "INV-2026-0006",
+    "invoice_date": "2026-02-03",
+    "due_date": "2026-02-18",
+    "currency": "GBP",
+    "bill_to": "Orion Health Clinic",
+    "line_items": [
+      {
+        "description": "Consulting hour",
+        "quantity": 4,
+        "unit_price": 85.0,
+        "amount": 340.0
+      },
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": 12,
+        "unit_price": 42.0,
+        "amount": 504.0
+      }
+    ],
+    "subtotal": 844.0,
+    "tax": 60.13,
+    "shipping": 25.0,
+    "discount": 42.2,
+    "total": 886.93,
+    "_has_vendor_error": false
+  },
+  "invoice_07_scan.jpg": {
+    "vendor_name": "Atlas Logistics GmbH",
+    "invoice_number": "INV-2026-0007",
+    "invoice_date": "2026-03-01",
+    "due_date": "2026-03-31",
+    "currency": "USD",
+    "bill_to": "Pioneer Builders",
+    "line_items": [
+      {
+        "description": "Printer paper A4 box",
+        "quantity": 3,
+        "unit_price": 18.5,
+        "amount": 55.5
+      },
+      {
+        "description": "Logo design package",
+        "quantity": 10,
+        "unit_price": 480.0,
+        "amount": 4800.0
+      },
+      {
+        "description": "Ink cartridge black",
+        "quantity": 10,
+        "unit_price": 32.4,
+        "amount": 324.0
+      },
+      {
+        "description": "Cloud hosting monthly plan",
+        "quantity": 12,
+        "unit_price": 129.0,
+        "amount": 1548.0
+      },
+      {
+        "description": "Website maintenance",
+        "quantity": 1,
+        "unit_price": 350.0,
+        "amount": 350.0
+      }
+    ],
+    "subtotal": 7077.5,
+    "tax": 1008.54,
+    "shipping": 25.0,
+    "discount": 353.88,
+    "total": 7757.16,
+    "_has_vendor_error": false
+  },
+  "invoice_08_digital.pdf": {
+    "vendor_name": "Summit Cloud Services",
+    "invoice_number": "INV-2026-0008",
+    "invoice_date": "2026-07-14",
+    "due_date": "2026-08-13",
+    "currency": "USD",
+    "bill_to": "Bluewave Retail",
+    "line_items": [
+      {
+        "description": "Website maintenance",
+        "quantity": 2,
+        "unit_price": 350.0,
+        "amount": 700.0
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 3,
+        "unit_price": 24.99,
+        "amount": 74.97
+      },
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": 3,
+        "unit_price": 42.0,
+        "amount": 126.0
+      }
+    ],
+    "subtotal": 900.97,
+    "tax": 64.19,
+    "shipping": null,
+    "discount": 45.05,
+    "total": 1020.11,
+    "_has_vendor_error": true
+  },
+  "invoice_09.png": {
+    "vendor_name": "Atlas Logistics GmbH",
+    "invoice_number": "INV-2026-0009",
+    "invoice_date": "2026-07-09",
+    "due_date": "2026-07-24",
+    "currency": "USD",
+    "bill_to": "Bluewave Retail",
+    "line_items": [
+      {
+        "description": "USB-C docking station",
+        "quantity": 1,
+        "unit_price": 149.9,
+        "amount": 149.9
+      },
+      {
+        "description": "Office chair",
+        "quantity": 12,
+        "unit_price": 189.0,
+        "amount": 2268.0
+      },
+      {
+        "description": "Website maintenance",
+        "quantity": 10,
+        "unit_price": 350.0,
+        "amount": 3500.0
+      },
+      {
+        "description": "Consulting hour",
+        "quantity": 10,
+        "unit_price": 85.0,
+        "amount": 850.0
+      },
+      {
+        "description": "SEO audit report",
+        "quantity": 10,
+        "unit_price": 600.0,
+        "amount": 6000.0
+      },
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": 10,
+        "unit_price": 42.0,
+        "amount": 420.0
+      }
+    ],
+    "subtotal": 13187.9,
+    "tax": null,
+    "shipping": 25.0,
+    "discount": 659.39,
+    "total": 12553.51,
+    "_has_vendor_error": false
+  },
+  "invoice_10_scan.jpg": {
+    "vendor_name": "Brightline Digital Agency",
+    "invoice_number": "INV-2026-0010",
+    "invoice_date": "2026-02-26",
+    "due_date": "2026-03-28",
+    "currency": "USD",
+    "bill_to": "Orion Health Clinic",
+    "line_items": [
+      {
+        "description": "USB-C docking station",
+        "quantity": 2,
+        "unit_price": 149.9,
+        "amount": 299.8
+      },
+      {
+        "description": "Printer paper A4 box",
+        "quantity": 1,
+        "unit_price": 18.5,
+        "amount": 18.5
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 5,
+        "unit_price": 24.99,
+        "amount": 124.95
+      },
+      {
+        "description": "Social media content pack",
+        "quantity": 1,
+        "unit_price": 275.0,
+        "amount": 275.0
+      }
+    ],
+    "subtotal": 718.25,
+    "tax": 102.35,
+    "shipping": null,
+    "discount": 35.91,
+    "total": 784.69,
+    "_has_vendor_error": false
+  },
+  "invoice_11_digital.pdf": {
+    "vendor_name": "Greenleaf Catering Co",
+    "invoice_number": "INV-2026-0011",
+    "invoice_date": "2026-08-27",
+    "due_date": "2026-10-11",
+    "currency": "BDT",
+    "bill_to": "Acme Corporation",
+    "line_items": [
+      {
+        "description": "Freight handling fee",
+        "quantity": 5,
+        "unit_price": 95.0,
+        "amount": 475.0
+      },
+      {
+        "description": "Cloud hosting monthly plan",
+        "quantity": 4,
+        "unit_price": 129.0,
+        "amount": 516.0
+      },
+      {
+        "description": "Wireless mouse",
+        "quantity": 12,
+        "unit_price": 24.99,
+        "amount": 299.88
+      },
+      {
+        "description": "Website maintenance",
+        "quantity": 2,
+        "unit_price": 350.0,
+        "amount": 700.0
+      },
+      {
+        "description": "Ink cartridge black",
+        "quantity": 1,
+        "unit_price": 32.4,
+        "amount": 32.4
+      }
+    ],
+    "subtotal": 2023.28,
+    "tax": 96.11,
+    "shipping": 15.0,
+    "discount": 101.16,
+    "total": 2033.23,
+    "_has_vendor_error": false
+  },
+  "invoice_12.png": {
+    "vendor_name": "Dhaka Tech Solutions Ltd",
+    "invoice_number": "INV-2026-0012",
+    "invoice_date": "2026-02-16",
+    "due_date": "2026-03-03",
+    "currency": "BDT",
+    "bill_to": "Pioneer Builders",
+    "line_items": [
+      {
+        "description": "SEO audit report",
+        "quantity": 3,
+        "unit_price": 600.0,
+        "amount": 1800.0
+      },
+      {
+        "description": "Office chair",
+        "quantity": 5,
+        "unit_price": 189.0,
+        "amount": 945.0
+      },
+      {
+        "description": "Website maintenance",
+        "quantity": 3,
+        "unit_price": 350.0,
+        "amount": 1050.0
+      },
+      {
+        "description": "Social media content pack",
+        "quantity": 3,
+        "unit_price": 275.0,
+        "amount": 825.0
+      }
+    ],
+    "subtotal": 4620.0,
+    "tax": 231.0,
+    "shipping": 25.0,
+    "discount": null,
+    "total": 4876.0,
+    "_has_vendor_error": false
+  }
+}
