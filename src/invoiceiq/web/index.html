@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InvoiceIQ: invoices to verified Excel</title>
+  <meta name="description" content="Drop invoices, receipts and PDFs. InvoiceIQ extracts every field, checks the arithmetic and exports Excel with doubtful numbers marked.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='2' width='20' height='28' rx='2' fill='%2314213D'/%3E%3Cpath d='M11 10h10M11 15h10M11 20h6' stroke='%23F1F5F2' stroke-width='2'/%3E%3Cpath d='M18 22l2.5 2.5L25 19' stroke='%23FFE45C' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="InvoiceIQ home">
+      <span class="brand-mark" aria-hidden="true"></span>InvoiceIQ
+    </a>
+    <nav class="topbar-nav" aria-label="Settings">
+      <div class="engine" id="engine" role="radiogroup" aria-label="Extraction engine"></div>
+      <a class="link" href="/docs">API docs</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Every invoice checked before it reaches your spreadsheet.</h1>
+        <p class="lede">Drop PDFs, scans or phone photos. InvoiceIQ reads each one, does the math, and hands you an Excel file with every doubtful number marked.</p>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp">
+          <span class="dz-icon" aria-hidden="true"></span>
+          <span class="dz-title">Drop invoices here</span>
+          <span class="dz-sub">or <span class="dz-browse">browse files</span>. PDF, JPG, PNG, TIFF or WEBP, up to 20 MB each.</span>
+        </label>
+
+        <ul class="queue" id="queue" aria-live="polite" aria-label="Files to process"></ul>
+
+        <div class="actions">
+          <button class="btn primary" id="run" type="button" disabled>Extract data</button>
+          <button class="btn ghost" id="sample" type="button">Run the sample batch</button>
+          <button class="btn text" id="clear" type="button" hidden>Clear files</button>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </div>
+
+      <div class="stage" aria-label="Live verification">
+        <figure class="sheet" id="sheet">
+          <div class="sheet-frame">
+            <img id="sheet-img" src="/v1/samples/invoice_03.png" alt="Sample invoice from Atlas Logistics">
+            <div class="beam" aria-hidden="true"></div>
+          </div>
+          <figcaption id="sheet-caption">Sample: invoice_03.png</figcaption>
+        </figure>
+        <div class="tape" aria-label="Verification tape">
+          <div class="tape-roll" aria-hidden="true"></div>
+          <div class="tape-paper" id="tape-paper">
+            <ol class="tape-lines" id="tape-lines" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 id="results-title">Results</h2>
+        <div class="downloads">
+          <button class="btn primary" id="dl-xlsx" type="button">Download Excel</button>
+          <button class="btn ghost" id="dl-json" type="button">Download JSON</button>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>Documents</dt><dd id="s-docs">0</dd></div>
+        <div class="stat good"><dt>Verified</dt><dd id="s-ok">0</dd></div>
+        <div class="stat warn"><dt>Need review</dt><dd id="s-review">0</dd></div>
+        <div class="stat"><dt>Line items</dt><dd id="s-items">0</dd></div>
+        <div class="stat"><dt>Seconds</dt><dd id="s-time">0</dd></div>
+      </dl>
+
+      <div class="tabs" role="tablist" aria-label="Result views">
+        <button role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
+        <button role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1">Line items</button>
+        <button role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">Review queue <span class="count" id="review-count">0</span></button>
+      </div>
+
+      <div class="panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+        <div class="table-wrap"><table class="ledger" id="t-summary"></table></div>
+        <p class="hint">Select a row to see the document next to what was read from it.</p>
+      </div>
+      <div class="panel" id="panel-items" role="tabpanel" aria-labelledby="tab-items" hidden>
+        <div class="table-wrap"><table class="ledger" id="t-items"></table></div>
+      </div>
+      <div class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How each document is checked</h2>
+      <ol class="steps">
+        <li><h3>Read</h3><p>Digital PDFs use their own text. Scans and photos are straightened, cleaned and run through OCR.</p></li>
+        <li><h3>Extract</h3><p>Vendor, dates, totals and every line item are mapped to one strict format, by rules or by an AI model.</p></li>
+        <li><h3>Reconcile</h3><p>Quantity times price, lines against subtotal, subtotal plus tax and shipping minus discount against the total.</p></li>
+        <li><h3>Export</h3><p>Verified rows go straight to Excel. Anything that does not add up is highlighted, with the reason attached.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <header class="drawer-head">
+      <div>
+        <h2 id="drawer-title"></h2>
+        <p class="drawer-meta" id="drawer-meta"></p>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close document">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body">
+      <div class="drawer-preview"><img id="drawer-img" alt=""></div>
+      <div class="drawer-data">
+        <dl class="fields" id="drawer-fields"></dl>
+        <div class="tape small"><div class="tape-paper"><ol class="tape-lines" id="drawer-tape"></ol></div></div>
+        <details class="raw"><summary>Text read from the document</summary><pre id="drawer-text"></pre></details>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <p>InvoiceIQ 1.0, open source under the MIT license. Files are processed on this server and not stored.</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
